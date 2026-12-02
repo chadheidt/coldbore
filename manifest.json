@@ -19,10 +19,10 @@
    "app_release_notes": "v1.17.12 - Switching between loads is simpler: one My Loads list, no Keep or Delete question. Start a New Load opens Rifle & Setup with all the boxes cleared. Enter lot numbers for bullet, powder, primer and brass; they print on your Recipe Card. Range & DOPE dials save themselves. New printer-friendly User Guide. Plus fixes and improvements."
   },
   "windows": {
-   "app_version": "1.17.11",
+   "app_version": "1.17.12",
    "app_download_file": "Loadscope-Setup.exe",
-   "app_download_url": "https://github.com/chadheidt/coldbore/releases/download/v1.17.11/Loadscope-Setup.exe",
-   "app_release_notes": "v1.17.11 - Range & DOPE now shows your windage in clicks, and a load you entered by hand now gets DOPE. Plus fixes and improvements."
+   "app_download_url": "https://github.com/chadheidt/coldbore/releases/download/v1.17.12/Loadscope-Setup.exe",
+   "app_release_notes": "v1.17.12 - Switching between loads is simpler: one My Loads list, no Keep or Delete question. Start a New Load opens Rifle & Setup with all the boxes cleared. Enter lot numbers for bullet, powder, primer and brass; they print on your Recipe Card. Range & DOPE dials save themselves. New printer-friendly User Guide. Plus fixes and improvements."
   }
  }
 }
