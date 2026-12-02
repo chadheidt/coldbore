@@ -1579,7 +1579,7 @@ html.sale-over .sale-off{display:inline!important}
       <div class="feedback" id="requestAccessFeedback"></div>
       <div class="actions">
         <button class="btn btn-outline" onclick="closeDownloadModal()">Cancel</button>
-        <a class="btn" id="buyNowLink" href="https://loadscope.lemonsqueezy.com/checkout/buy/83b4751b-90c2-4a93-966a-65e3aeda8ecb?checkout[discount_code]=HOLIDAY2026" target="_blank" rel="noopener">Buy now &mdash; <span class="sale-on">$59</span><span class="sale-off">$79</span></a>
+        <a class="btn" id="buyNowLink" href="https://buy.stripe.com/eVqdR820SbZH5XZ3pP2VG00?prefilled_promo_code=HOLIDAY2026" target="_blank" rel="noopener">Buy now &mdash; <span class="sale-on">$59</span><span class="sale-off">$79</span></a>
       </div>
       <p style="font-size: 13px; color: var(--text-muted); margin-top: 14px;">After checkout, your license key arrives by email &mdash; then use <strong>I have a key</strong> to download. Prices are in US dollars. Checkout adds sales tax, VAT or GST where your state or country charges it.</p>
     </div>
@@ -1800,33 +1800,58 @@ function srcFromReferrer() {
         } catch (e) {
             FT = null;
         }
+        function b64url(str) {
+            return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+        function withRef(href, ref) {
+            var keys = [ "utm_source", "utm_medium", "utm_campaign", "ga_cid", "fbc", "fbp", "gclid" ].filter((function(k) {
+                return ref[k];
+            }));
+            var enc = "";
+            while (keys.length) {
+                var o = {};
+                keys.forEach((function(k) {
+                    o[k] = ref[k];
+                }));
+                enc = "a_" + b64url(JSON.stringify(o));
+                if (enc.length <= 200) break;
+                keys.pop();
+                enc = "";
+            }
+            var u = new URL(href);
+            if (enc) u.searchParams.set("client_reference_id", enc); else u.searchParams.delete("client_reference_id");
+            return u.toString();
+        }
         var link = document.getElementById("buyNowLink");
         if (link) {
             var url = new URL(link.href);
-            UTM_KEYS.forEach((function(k) {
+            var ref = {};
+            UTM_KEYS.slice(0, 3).forEach((function(k) {
                 var v = sessionStorage.getItem(k);
-                if (v) url.searchParams.set("checkout[custom][" + k + "]", v);
+                if (v) ref[k] = v;
             }));
-            var gclidv = sessionStorage.getItem("gclid");
-            if (gclidv) url.searchParams.set("checkout[custom][gclid]", gclidv);
             var gacidv = sessionStorage.getItem("_ga_cid");
-            if (gacidv) url.searchParams.set("checkout[custom][ga_cid]", gacidv);
-            if (FT) {
-                url.searchParams.set("checkout[custom][first_source]", FT.s);
-                if (FT.m) url.searchParams.set("checkout[custom][first_medium]", FT.m);
-                if (FT.c) url.searchParams.set("checkout[custom][first_campaign]", FT.c);
-                url.searchParams.set("checkout[custom][first_date]", new Date(FT.t).toISOString().slice(0, 10));
+            if (gacidv) ref.ga_cid = gacidv;
+            var gclidv = sessionStorage.getItem("gclid");
+            if (gclidv) ref.gclid = gclidv;
+            var fbcv = cookie("_fbc");
+            if (fbcv) ref.fbc = fbcv;
+            var fbpv = cookie("_fbp");
+            if (fbpv) ref.fbp = fbpv;
+            if (FT && !ref.utm_source) {
+                ref.utm_source = FT.s;
+                if (FT.m) ref.utm_medium = FT.m;
+                if (FT.c) ref.utm_campaign = FT.c;
             }
-            link.href = url.toString();
+            link.href = withRef(url.toString(), ref);
             link.addEventListener("click", (function() {
                 try {
                     var gc = cookie("_ga");
                     if (gc) {
                         var gp = gc.split(".");
                         if (gp.length >= 4) {
-                            var u2 = new URL(link.href);
-                            u2.searchParams.set("checkout[custom][ga_cid]", gp[gp.length - 2] + "." + gp[gp.length - 1]);
-                            link.href = u2.toString();
+                            ref.ga_cid = gp[gp.length - 2] + "." + gp[gp.length - 1];
+                            link.href = withRef(link.href, ref);
                         }
                     }
                 } catch (e) {}
@@ -1847,7 +1872,7 @@ function srcFromReferrer() {
         var l = document.getElementById("buyNowLink");
         if (!l) return;
         var u = new URL(l.href);
-        u.searchParams.delete("checkout[discount_code]");
+        u.searchParams.delete("prefilled_promo_code");
         l.href = u.toString();
     } catch (e) {}
 })();
