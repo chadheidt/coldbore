@@ -19,10 +19,10 @@
    "app_release_notes": "v1.17.15 - The printed DOPE Card now updates its wind holds when you change the weather or altitude. If you printed a card after changing conditions, please print it again. A charge typed with a comma (43,5) now saves as 43.5. Plus fixes and improvements."
   },
   "windows": {
-   "app_version": "1.17.14",
+   "app_version": "1.17.15",
    "app_download_file": "Loadscope-Setup.exe",
-   "app_download_url": "https://github.com/chadheidt/coldbore/releases/download/v1.17.14/Loadscope-Setup.exe",
-   "app_release_notes": "v1.17.14 - Fixes and improvements."
+   "app_download_url": "https://github.com/chadheidt/coldbore/releases/download/v1.17.15/Loadscope-Setup.exe",
+   "app_release_notes": "v1.17.15 - The printed DOPE Card now updates its wind holds when you change the weather or altitude. If you printed a card after changing conditions, please print it again. A charge typed with a comma (43,5) now saves as 43.5. Plus fixes and improvements."
   }
  }
 }
