@@ -112,6 +112,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;back
 .cta{background:var(--bg-mid);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:12px;padding:22px 24px;margin:34px 0}
 .cta h3{color:#fff;font-size:19px;margin-bottom:8px}
 .cta .btn{display:inline-block;margin-top:6px;text-decoration:none}
+figure{margin:26px 0}
+figure img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+figure.tight{max-width:520px;margin-left:auto;margin-right:auto}
+figcaption{color:var(--text-dim);font-size:14.5px;margin-top:10px}
 .related{border-top:1px solid var(--border);margin-top:40px;padding-top:24px}
 .related a{display:block;margin-bottom:8px;text-decoration:none;color:var(--text-dim)}
 .related a:hover{color:var(--orange)}
@@ -144,6 +148,10 @@ footer a{color:var(--orange);text-decoration:none}
 <p>Watch where each group lands, too. If the group's position jumps a long way between two neighboring settings, that setting sits on a steep part of the tune even if the group itself was small.</p>
 
 <h2>How Loadscope scores a tuner test</h2>
+<figure class="tight">
+<a href="/assets/tuner-test-plan.webp"><img src="/assets/tuner-test-plan.webp" width="1100" height="964" loading="lazy" decoding="async" alt="Loadscope Plan your ladder screen set to Barrel tuner: start setting 0, step 5 marks, 10 steps, 5 shots per string, 50 marks per turn, giving settings 0 to 45"></a>
+<figcaption>Planning the test: 10 settings, 5 marks apart, 5 shots at each.</figcaption>
+</figure>
 <p>Pick <strong>Barrel tuner</strong> when you plan the ladder and enter the settings in dial marks. After you shoot, measure your targets from a photo or import them, and Loadscope:</p>
 <ul>
 <li><strong>scores every setting half on vertical spread and half on mean radius,</strong> each compared against the rest of your test. That split is a judgment call, so it's shown on the Scoring tab and you can change it;</li>
@@ -152,6 +160,10 @@ footer a{color:var(--orange);text-decoration:none}
 <li><strong>recommends the middle of the longest run of good neighboring settings</strong> &mdash; when two good settings sit side by side, the mark between them, as the tuner maker advises, and it tells you that mark wasn't shot;</li>
 <li><strong>flags a big jump in point of impact</strong> between neighboring settings when it knows where you were aiming.</li>
 </ul>
+<figure>
+<a href="/assets/tuner-test-result.webp"><img src="/assets/tuner-test-result.webp" width="1748" height="1228" loading="lazy" decoding="async" alt="Loadscope Barrel Tuner results: Recommended setting 20. Settings 15, 20 and 25 all shot about the same, so 20 sits in the middle of the run. A table lists vertical, horizontal, mean radius and group size for settings 0 to 45"></a>
+<figcaption><strong>Setting 35 shot the smallest group, 0.273 in, and it isn't the pick.</strong> The settings on both sides of it opened up. 15, 20 and 25 all shot well side by side, so Loadscope automatically recommends 20, the middle of the run. Made-up example to show the software, not load data.</figcaption>
+</figure>
 <p>It doesn't score velocity. A tuner doesn't change your speed, so scoring velocity would be scoring the ammunition, not the tune.</p>
 
 <h2>The honest limit</h2>
