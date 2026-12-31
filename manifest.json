@@ -1,28 +1,28 @@
 {
- "app_version": "1.17.15",
+ "app_version": "1.17.16",
  "app_download_endpoint": "https://api.loadscope.app/authorize",
  "app_download_file": "Loadscope.zip",
  "app_website_url": "https://loadscope.app/",
- "app_release_notes": "v1.17.15 - The printed DOPE Card now updates its wind holds when you change the weather or altitude. If you printed a card after changing conditions, please print it again. A charge typed with a comma (43,5) now saves as 43.5. Plus fixes and improvements.",
+ "app_release_notes": "v1.17.16 - Loadscope now runs on Linux, using Wine 11 or newer. If you measure your targets before importing speeds, the import no longer marks every row \"Not sure.\" Plus fixes and improvements.",
  "template_version": "1.0",
  "template_download_url": "",
  "template_release_notes": "",
  "platforms": {
   "mac": {
-   "app_version": "1.17.15",
+   "app_version": "1.17.16",
    "app_download_file": "Loadscope.zip",
-   "app_release_notes": "v1.17.15 - The printed DOPE Card now updates its wind holds when you change the weather or altitude. If you printed a card after changing conditions, please print it again. A charge typed with a comma (43,5) now saves as 43.5. Plus fixes and improvements."
+   "app_release_notes": "v1.17.16 - Loadscope now runs on Linux, using Wine 11 or newer. If you measure your targets before importing speeds, the import no longer marks every row \"Not sure.\" Plus fixes and improvements."
   },
   "mac_arm64": {
-   "app_version": "1.17.15",
+   "app_version": "1.17.16",
    "app_download_file": "Loadscope-arm64.zip",
-   "app_release_notes": "v1.17.15 - The printed DOPE Card now updates its wind holds when you change the weather or altitude. If you printed a card after changing conditions, please print it again. A charge typed with a comma (43,5) now saves as 43.5. Plus fixes and improvements."
+   "app_release_notes": "v1.17.16 - Loadscope now runs on Linux, using Wine 11 or newer. If you measure your targets before importing speeds, the import no longer marks every row \"Not sure.\" Plus fixes and improvements."
   },
   "windows": {
-   "app_version": "1.17.15",
+   "app_version": "1.17.16",
    "app_download_file": "Loadscope-Setup.exe",
-   "app_download_url": "https://github.com/chadheidt/coldbore/releases/download/v1.17.15/Loadscope-Setup.exe",
-   "app_release_notes": "v1.17.15 - The printed DOPE Card now updates its wind holds when you change the weather or altitude. If you printed a card after changing conditions, please print it again. A charge typed with a comma (43,5) now saves as 43.5. Plus fixes and improvements."
+   "app_download_url": "https://github.com/chadheidt/coldbore/releases/download/v1.17.16/Loadscope-Setup.exe",
+   "app_release_notes": "v1.17.16 - Loadscope now runs on Linux, using Wine 11 or newer. If you measure your targets before importing speeds, the import no longer marks every row \"Not sure.\" Plus fixes and improvements."
   }
  }
 }
